@@ -1,0 +1,43 @@
+.orderRow{
+    padding: 15px;
+    display: flex;
+    justify-content: space-around;
+    gap: 20px;
+}
+.orderRow .btn{
+    border-color: var(--primary-color);
+    box-shadow: 5px 0 10px #ccc;
+}
+.card{
+    margin: 20px 10px ;
+}
+.row{
+    justify-content: center;
+}
+.status{
+    padding: 5px;
+    border-radius: 10px;
+}
+.container{
+    margin-top: 7%;
+}
+.modal{
+    top:15%;
+}
+.modal-content{
+    border: 2px solid #6c757d;
+    /* bottom: 50%; */
+    box-shadow: 0 0 10px gray;
+}
+.modal-header{
+    color: #ffe;
+    background-color: gray;
+    border-bottom: 2px solid var(--primary-color);
+}
+.modal-footer{
+    border-top: 1px dashed var(--primary-color);
+    /* background-color:#6c757d; */
+}
+.modal-footer .btn{
+   background-color: var(--primary-color);
+}

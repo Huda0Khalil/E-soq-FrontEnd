@@ -1,0 +1,90 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark bg-gradient" style="position: fixed; width: 100%; z-index: 100; top: 0;">
+  <div class="container-fluid">
+    <a class="navbar-brand" [routerLink]="routes.home">E-SOQ</a>
+
+    <div class="d-flex align-items-center order-lg-2">
+      <a class="nav-link" [routerLink]="routes.cart" id="navbarDropdownMenuLink" role="button"  aria-expanded="false">
+        <i class="fa-solid fa-lg fa-cart-shopping text-success" [attr.cart-count] = cartCount ></i>         
+      </a>
+     <div class="dropdown ms-2">
+        <button
+          class="btn btn-outline-light dropdown-toggle ms-2"
+          type="button"
+          id="profileDropdown"
+          data-bs-toggle="dropdown"
+          aria-expanded="false"
+        >
+          <i class="fa fa-user"></i>
+        </button>
+
+        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="profileDropdown">
+          <li *ngIf="userId">
+            <a class="dropdown-item">{{ username }}</a>
+          <li *ngIf="userId">
+            <a class="dropdown-item" style="cursor: pointer;" (click)="logout()">Logout</a>
+          </li>
+          <li *ngIf="!userId">
+            <a class="dropdown-item" [routerLink]="['/login']">Login</a>
+        </ul>
+      </div>
+      <button
+        class="navbar-toggler ms-2"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbarNav"
+        aria-controls="navbarNav"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    </div>
+    
+    <div class="collapse navbar-collapse justify-content-center order-lg-1" id="navbarNav">
+      <ul class="navbar-nav">
+        <li class="nav-item">
+            <a class="nav-link" [routerLink]="routes.home" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" [routerLink]="routes.categories " routerLinkActive="active">Categories</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" [routerLink]="routes.products " routerLinkActive="active">Products</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" [routerLink]="routes.cart " routerLinkActive="active">Cart</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" [routerLink]="routes.orders" routerLinkActive="active">Orders</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+    <!-- <ul class="d-flex align-items-center navbar-nav">
+        <li class="nav-item ms-auto">
+          
+          </li>
+          <li style="color: blue;"> 
+            <ul class="" aria-labelledby="navbarDropdownMenuLink">
+            <li><a class="dropdown-item" >Profile</a></li>
+            </ul>
+          </li>
+          
+      </ul>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown"
+      aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse d-flex justify-content-between" id="navbarNavDropdown">
+      <ul class="navbar-nav">
+        <li class="nav-item">
+            <a class="nav-link" [routerLink]="routes.home" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" [routerLink]="routes.cart " routerLinkActive="active">Cart</a>
+        </li>
+      </ul>
+      
+    </div> -->
+</nav>

@@ -1,0 +1,24 @@
+/* p{
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    text-align: center;
+    margin-top: 20px;
+    border-top: 2px solid #ccc;
+    padding: 15px 0;
+    background-color: #f9f9f9;
+    font-size: 14px;
+    color: #666;
+} */
+footer {
+ background-color: #1e1e2f; /* dark background */
+  color: #ccc; /* soft text color */
+  text-align: center;
+  padding: 15px 10px;
+  font-size: 14px;
+  border-top: 2px solid #fa1e7c; /* matches your primary color */
+}
+
+footer p {
+  margin: 0;
+}

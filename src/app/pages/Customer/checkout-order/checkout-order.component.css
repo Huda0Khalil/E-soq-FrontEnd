@@ -1,0 +1,27 @@
+.message{
+    background-color: azure;
+    text-align: center;
+    font-size: 18px;
+    margin: auto;
+    margin-top: 20px;
+    position: static;        
+    border: #4caf50 2px solid;
+
+}
+.success-snackbar {
+  background-color: #4caf50 !important; /* Green */
+  color: #fff !important;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.error-snackbar {
+  background-color: #f44336 !important; /* Red */
+  color: #fff !important;
+  font-weight: 600;
+  font-size: 16px;
+  position: fixed;
+  top: 50%;
+  right: 50%;
+  transform: translate(50%, -50%);
+}

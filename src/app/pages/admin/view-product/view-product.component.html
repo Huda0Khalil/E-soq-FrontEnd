@@ -1,0 +1,48 @@
+<div class="container my-5">
+  <div class="row align-items-center">
+    <!-- Image Carousel -->
+    <div class="col-lg-6 mb-4">
+      <div id="carouselExampleIndicators" class="carousel slide border rounded overflow-hidden shadow" data-bs-ride="carousel">
+        <div class="carousel-inner">
+          <div 
+            *ngFor="let image of product.images; let i = index" 
+            class="carousel-item" 
+            [class.active]="i === 0"
+          >
+            <img 
+              [src]="'https://localhost:7132/' + image.imageUrl" 
+              class="d-block w-100" 
+              alt="Product image"
+              style="object-fit: cover; height: 400px;"
+            />
+          </div>
+        </div>
+        <!-- Controls -->
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Next</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Product Details -->
+    <div class="col-lg-6">
+      <div class="p-5 bg-white border rounded shadow" style="min-height: 400px;">
+        <h2 class="fw-bold mb-3 text-dark">{{ product.name }}</h2>
+        <p class="text-secondary" style="font-size: 1.1rem;">{{ product.description }}</p>
+        
+        <h4 class="mt-4 mb-4 text-success">
+          <strong>{{ product.price }} </strong> <span class="text-muted">JOD</span>
+        </h4>
+
+        <button class="btn btn-dark btn-lg w-100">
+          <i class="bi bi-cart-plus-fill me-2"></i> Add to Cart
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

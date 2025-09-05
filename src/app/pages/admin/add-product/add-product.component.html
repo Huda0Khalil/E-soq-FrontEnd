@@ -1,0 +1,124 @@
+<form #productForm="ngForm" (ngSubmit)="onSubmit()">
+  <input type="hidden" name="id" *ngIf="isEditMode" [(ngModel)]="product.id" />
+  <div class="mb-3">
+    <label for="name" class="form-label">Name: </label>
+    <input
+      type="text"
+      pInputText
+      id="name"
+      name="name"
+      class="form-control"
+      [(ngModel)]="product.name"
+      #name="ngModel"
+      [ngClass]="{ 'is-invalid': name.invalid && (name.touched || productForm.submitted) }"
+      required minlength="2" maxlength="100"
+    />
+    <div *ngIf="name.invalid && (name.touched || productForm.submitted)" class="invalid-feedback">
+      Product name is required.
+    </div>
+  </div>
+ <div class="mb-3">
+    <label for="name" class="form-label">Description: </label>
+    <textarea rows="5" cols="30" id="description" name="description"  
+    pTextarea class="form-control" [(ngModel)]="product.description" #description="ngModel"
+    [ngClass]="{ 'is-invalid': name.invalid && (name.touched || productForm.submitted) }"
+      required ></textarea>
+    <div *ngIf="description.invalid && (description.touched || productForm.submitted)" class="invalid-feedback">
+      Product description is required.
+    </div>
+
+ </div>
+  <div class="mb-3">
+    <label for="price" class="form-label">Price: </label>
+    <input
+      type="number"
+      id="price"
+      name="price"
+      class="form-control"
+      [(ngModel)]="product.price"
+        #price="ngModel"
+        [ngClass]="{ 'is-invalid': price.invalid && (price.touched || productForm.submitted) }"
+      required
+      min="1"
+    />
+    <div *ngIf="description.invalid && (description.touched || productForm.submitted)" class="invalid-feedback">
+      Product Price is required.
+    </div>
+  </div>
+ <div class="mb-3">
+    <label for="stock" class="form-label">Stock: </label>
+    <input
+      type="number"
+      id="stock"
+      name="stock"
+      class="form-control"
+      [(ngModel)]="product.stock"
+        #stock="ngModel"
+        [ngClass]="{ 'is-invalid': stock.invalid && (stock.touched || productForm.submitted) }"
+      required
+      
+    />
+    <div *ngIf="stock.invalid && (stock.touched || productForm.submitted)" class="invalid-feedback">
+      Product Stock is required.
+    </div>
+  </div>
+  <div class="mb-3">
+    <label for="addedAt" class="form-label">Added at: </label>
+    <br />
+    <p-datepicker 
+    id="addedAt" name="addedAt" 
+    #addedAt="ngModel"
+     [showTime]="true" [showSeconds]="true" 
+     [hourFormat]="'12'" [showIcon]="true"
+     inputId="addedAt" 
+     placeholder="Select Date and Time"
+    [(ngModel)]="product.addedAt" [showIcon]="true"      
+     class="d-block w-100"  styleClass="w-100"
+      [ngClass]="{ 'is-invalid': addedAt.invalid && (addedAt.touched || productForm.submitted) }"
+      required
+     />
+    <div *ngIf="addedAt.invalid && (addedAt.touched || productForm.submitted)" class="invalid-feedback">
+      Added Product date is required.
+    </div>
+  </div>
+  <div class="mb-3">
+        <label for="category" class="form-label">Category: </label>
+        <p-dropdown [options]="categories" [(ngModel)]="product.category" optionLabel="name" name="category" placeholder="Select a category" [showClear]="true" 
+        class="w-full md:w-56"  #category="ngModel" [ngClass]="{ 'is-invalid': category.invalid && (category.touched || productForm.submitted) }" required></p-dropdown>
+        <div *ngIf="category.invalid && (category.touched || productForm.submitted)" class="invalid-feedback">
+          Product category is required.
+        </div>
+  </div>
+  <div class="mb-3">
+  <label for="images" class="form-label">Product Images:</label>
+  <input
+    type="file"
+    id="images"
+    name="images"
+    (change)="onImageSelected($event)"
+    accept="image/*"
+    class="form-control"
+    multiple
+  />
+  <div class="mt-2">
+  <!-- 🔹 Existing product images (edit mode) -->
+  <div *ngIf="existingImageUrls.length">
+    <p class="text-muted">Old Images:</p>
+    <div *ngFor="let img of existingImageUrls" class="mb-2">
+      <img [src]="img" alt="Existing Image" class="img-thumbnail" style="max-width: 150px;" />
+    </div>
+  </div>
+
+  <!-- 🔹 Newly selected images (preview before upload) -->
+  <div *ngIf="imagePreviews.length">
+    <p class="text-muted">New Selected Images:</p>
+    <div *ngFor="let img of imagePreviews" class="mb-2">
+      <img [src]="img" alt="Preview" class="img-thumbnail" style="max-width: 150px;" />
+    </div>
+  </div>
+</div>
+</div>
+
+ <br>
+  <p-button type="submit" label="Save" [disabled]="!productForm.valid" class="d-flex justify-content-center "/>
+</form>

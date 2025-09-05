@@ -1,0 +1,24 @@
+<app-header></app-header>
+
+<div class="container d-flex flex-wrap justify-content-center align-items-center " style="margin-top: 10%; border: 1px solid #ADEBB3;   box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+">
+    <div class="col-12 col-md-6 text-center p-3">
+        <!-- <img src="https://localhost:7132{{product.images[0].imageUrl}}" alt="Product Image" class="img-fluid"> -->
+<p-galleria [value]="product.images" [autoPlay]="true" [circular]="true" [responsiveOptions]="responsiveOptions" [numVisible]="5" [containerStyle]="{ 'max-width': '640px', 'margin': 'auto' }">
+    <ng-template #item let-item>
+        <img [src]="'https://localhost:7132'+item.imageUrl" style="width: 100%; min-height: 290px; object-fit: contain; " />
+    </ng-template>
+    <ng-template #thumbnail let-item>
+        <img [src]="'https://localhost:7132'+item.imageUrl" style="width: 60px; height: 60px; object-fit: cover;" />
+    </ng-template>
+</p-galleria>
+    </div>
+    <div class="col-12 col-md-6 text-center p-3" >
+        <h2>{{ product.name }}</h2>
+        <p>Price: {{ product.price }} JOD</p>
+        <p>{{ product.description }}</p>
+        <div class="d-flex justify-content-center align-items-center" style="margin-top: 30px;">
+            <button class="btn AddToCart" (click)="addToCart()">Add to Cart</button>
+    </div>
+</div>
+<p-toast></p-toast>

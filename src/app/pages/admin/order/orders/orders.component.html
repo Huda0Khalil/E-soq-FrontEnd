@@ -1,0 +1,100 @@
+<div class="">
+    <ng-container>
+<p-table
+      #dt
+      [value]="orders"
+      dataKey="id"
+       *ngIf="orders && orders.length > 0"
+      [globalFilterFields]="['id', 'userName', 'userId','paymentMethod']"
+      [tableStyle]="{ 'min-width': '60rem' }"
+      [paginator]="true"
+      [rows]="10"
+      stripedRows
+    >
+      <ng-template pTemplate="caption">
+        <div class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between">
+             <div class="">
+          <h2 class="font-bold text-success">Products</h2>
+        </div>
+       <div class="d-flex align-items-center form-control mt-2 mt-md-0" style="max-width: 400px; width: 100%;">
+      <!-- Icon Box -->
+      <div class=" p-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+        <i class="pi pi-search text-secondary "></i>
+      </div>
+
+      <!-- Input -->
+      <input
+        type="text"
+        pInputText
+        placeholder="Search"
+        (input)="onGlobalFilter($event, dt)"
+        class=" border border-0 w-100"
+      />
+    </div>
+  </div>
+       
+      </ng-template>
+
+      <ng-template pTemplate="header">
+        <tr>
+          <th>ID </th>
+          <th > User Name</th>
+          <th>User ID</th>
+          <th pSortableColumn="totalPrice">Total Price
+            <p-sortIcon field="totalPrice" />
+          </th>
+          <th pSortableColumn="createdAt">Created Date
+            <p-sortIcon field="createdAt" />
+          </th>
+          <th>Address</th>
+          <th>Recipient Name</th>
+          <th>Phone Number</th>
+          <th>Status</th>
+          <th>Payment Method</th>
+          <th>Items</th>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="body" let-order>
+        <tr>
+          <td>{{ order.Id }}</td>
+          <td>{{ order.UserName }}</td>
+          <td>{{ order.UserId }}</td>
+          <td>{{ order.TotalPrice | currency: 'JOD' }}</td>
+          <td>{{ order.CreatedAt | date: 'short' }}</td>
+          <td>{{ order.Address }}</td>
+          <td>{{order.RecipientName}}</td>
+          <td>{{ order.PhoneNumber }}</td>
+          <td>
+            <span [ngStyle]="{ 'background-color': getStatusColor(order.Status) }">
+              {{ orderStatusLabels[order.Status] }}
+            </span>
+          </td>
+          <td>{{ order.paymentMethod }}</td>
+          <td><button class="btn btn-outline-success" (click)="openOrderItemsDialog(order)">Items</button></td>
+          <!-- <td><a href="Layout/order-items/{{order.id}}">Items</a></td> -->
+        </tr>
+      </ng-template>
+
+      <ng-template #footer>
+        In total there are {{ orders ? orders.length : 0 }} products.
+      </ng-template>
+    </p-table>
+    </ng-container> 
+</div>
+
+<p-dialog
+  [header]= "'Order Items: ' + selectedOrder?.Id"
+  [(visible)]="display"
+  [modal]="true"
+  [style]="{ width: '80vw' }"
+  [breakpoints]="{ '960px': '75vw', '640px': '90vw' }"
+
+>
+    <app-order-items 
+    *ngIf="selectedOrder"
+    [selectedOrder]="selectedOrder"
+    [userInfo]="userInfo"
+    (onSave)="onOrderSaved()"
+></app-order-items>
+</p-dialog>

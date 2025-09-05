@@ -1,0 +1,9 @@
+.AddToCart{
+     background-color: #ffffff;   /* white button */
+  color: var(--primary-color); /* pink text */
+  border: 2px solid var(--primary-color);
+}
+.AddToCart:hover {
+  background-color: var(--primary-color);
+  color: white;
+}

@@ -1,0 +1,66 @@
+<form #productForm="ngForm" (ngSubmit)="onSubmit()">
+  <input type="hidden" name="id" *ngIf="isEditMode" [(ngModel)]="category.id" />
+  <div class="mb-3">
+    <label for="name" class="form-label">Name: </label>
+    <input
+      type="text"
+      pInputText
+      id="name"
+      name="name"
+      class="form-control"
+      [(ngModel)]="category.name"
+      #name="ngModel"
+      [ngClass]="{ 'is-invalid': name.invalid && (name.touched || productForm.submitted) }"
+      required minlength="2" maxlength="100"
+    />
+    <div *ngIf="name.invalid && (name.touched || productForm.submitted)" class="invalid-feedback">
+      Product name is required.
+    </div>
+  </div>
+ <div class="mb-3">
+    <label for="name" class="form-label">Description: </label>
+    <textarea rows="5" cols="30" id="description" name="description"  
+    pTextarea class="form-control" [(ngModel)]="category.description" #description="ngModel"
+    [ngClass]="{ 'is-invalid': name.invalid && (name.touched || productForm.submitted) }"
+      required ></textarea>
+    <div *ngIf="description.invalid && (description.touched || productForm.submitted)" class="invalid-feedback">
+      Product description is required.
+    </div>
+
+ </div>
+  
+ 
+ 
+  
+  <div class="mb-3">
+  <label for="images" class="form-label">Category Image:</label>
+  <input
+    type="file"
+    id="image"
+    name="image"
+    (change)="onImageSelected($event)"
+    accept="image/*"
+    class="form-control"
+    
+  />
+  <div class="mt-2">
+  <!-- 🔹 Existing category images (edit mode) -->
+  <div *ngIf="existingImageUrl">
+    <p class="text-muted">Old Images:</p>
+
+    <div  class="mb-2">
+      <img [src]="existingImageUrl" alt="Existing Image" class="img-thumbnail" style="max-width: 150px;" />
+    </div>
+  </div>
+
+  <!-- 🔹 Newly selected images (preview before upload) -->
+  <div *ngIf="imagePreview">
+  <p class="text-muted">New Selected Image:</p>
+  <img [src]="imagePreview" alt="Preview" class="img-thumbnail" style="max-width: 150px;" />
+</div>
+</div>
+</div>
+
+ <br>
+  <p-button type="submit" label="Save" [disabled]="!productForm.valid" class="d-flex justify-content-center "/>
+</form>

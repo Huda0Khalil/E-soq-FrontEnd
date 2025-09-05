@@ -1,0 +1,17 @@
+<app-header></app-header>
+<h2 >{{ header }}</h2>
+<div class="container">
+    <div class="d-flex flex-wrap justify-content-center gap-4">
+        <div class="card"  *ngFor="let product of products" class="card rounded shadow " >
+            <div class="card-img-top w-100">
+                <img src="https://localhost:7132{{product.images[0].imageUrl}}" class="card-img-top" alt="...">
+            </div>
+            <div class="card-body">
+                <p class="" >{{product.name}}</p>
+                <p >{{product.price}} JOD</p>
+            </div>
+            <!-- Add a clickable overlay button -->
+  <a [routerLink]="['/product-detail/', product.id]" class="overlay-link">Quick View</a>
+        </div>
+    </div>
+</div>

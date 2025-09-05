@@ -1,0 +1,49 @@
+<div class="order-card p-4 mb-4 rounded shadow-sm bg-white">
+  <div class="d-flex justify-content-between align-items-start flex-wrap">
+    <div class="mb-2">
+      <!-- <h5 class="text-primary">Order #{{ selectedOrder?.id }}</h5> -->
+      <p class="mb-1">Customer: <strong>{{ selectedOrder?.UserName }}</strong></p>
+      <p class="mb-1">Email: {{ userInfo?.email}}</p>
+      <p class="mb-1">Phone: {{ userInfo?.phoneNumber}}</p>
+    </div>
+
+    <div class="text-end mb-2">
+      <span class="badge" [ngClass]="getStatusClass(selectedOrder?.Status)">
+        {{ orderStatusLabels[selectedOrder?.Status!] }} 
+      </span>
+      <p class="text-muted mt-1 small">Created: {{ selectedOrder?.CreatedAt! | date:'short'}}</p>
+    </div>
+  </div>
+
+  <div class="mt-3">
+    <h6>Items:</h6>
+    <ul class="list-group list-group-flush">
+      <li  class="list-group-item d-flex justify-content-between align-items-center">
+        <span>Name</span>
+        <span>Price</span>
+      </li>
+      <li *ngFor="let item of orderItems" class="list-group-item d-flex justify-content-between align-items-center">
+        <span>{{ item.ProductName }} (x{{ item.Quantity }})</span>
+        <span>{{ item.Price}}</span>
+      </li>
+    </ul>
+  </div>
+
+  <div class="d-flex justify-content-between align-items-center mt-3">
+    <h6>Total: <strong>{{ selectedOrder.TotalPrice | currency }}</strong></h6>
+    <!-- <div>
+      <button class="btn btn-sm btn-outline-primary me-2" (click)="updateStatus(orderItems)">Update Status</button>
+      <button class="btn btn-sm btn-outline-danger me-2" (click)="cancelOrder(orderItems)">Cancel</button>
+      <button class="btn btn-sm btn-outline-success" (click)="assignDelivery(orderItems)">Assign</button>
+    </div> -->
+  </div>
+  <form>
+    <div class="form-group mt-3">
+      <label for="statusSelect">Update Order Status</label>
+      <select id="statusSelect" class="form-select" [(ngModel)]="selectedOrder.Status" name="status">
+        <option *ngFor="let status of orderStatusKeys" [value]="status">{{ orderStatusLabels[status] }}</option>
+      </select>
+    </div>
+    <button type="submit" class="btn btn-primary mt-2" (click)="updateStatus()">Update Status</button>
+  </form>
+</div>

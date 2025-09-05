@@ -1,0 +1,30 @@
+.nav-link.active {
+  font-weight: bold;
+  color: var(--primary-color)!important; /* Bootstrap sometimes overrides without !important */
+}
+ul li{
+  display: flex;
+}
+ul li{
+  list-style: none;
+}
+.fa-cart-shopping{
+  position: relative;
+}
+.fa-cart-shopping::after{
+   content: attr(cart-count);
+    font-family: Poppins-Regular;
+    font-size: 12px;
+    color: #fff;
+    line-height: 15px;
+    text-align: center;
+    display: block;
+    position: absolute;
+    top: -16px;
+    right: -9px;
+    min-width: 20px;
+    height: 15px;
+    padding: 0 3px;
+    background-color: var(--primary-color);
+    border-radius: 10px;
+}

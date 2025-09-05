@@ -1,0 +1,101 @@
+h2{
+  text-align: center;
+   color: var(--primary-color); 
+   margin: 20px;
+    margin-top: 10%;
+}
+.card {
+  width: 300px;
+  max-width: calc(100% - 30px);
+  position: relative;
+  overflow: hidden; /* Ensure pseudo-elements stay within the card */
+}
+
+/* ::before for background overlay */
+.card::before {
+  content: '';
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: gray;
+  opacity: 0;
+  z-index: 1;
+  transition: opacity 0.3s ease-in-out ;
+}
+
+/* ::after for 'view' button */
+/* .card::after {
+  content: 'view';
+  color: red;
+  font-size: 20px;
+  font-weight: bold;
+  text-align: center;
+  line-height: 100px;
+
+  display: block;
+  background-color: black;
+  width: 100px;
+  height: 100px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 40%;
+  z-index: 2;
+  opacity: 0;
+  transition:opacity 0.3s ease-in-out ;
+}
+.card:hover::after {
+  opacity: 1;
+}
+.card:hover::before {
+  opacity: 0.3;
+} */
+img{
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+.overlay-link {
+  position: absolute;
+  top: 90%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  height: fit-content;
+  padding: 10px;
+  background-color: white;
+  color: var(--primary-color);
+  font-weight: bold;
+  font-size: 20px;
+  border-radius: 20px;
+  text-decoration: none;
+  z-index: 10;
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out, background-color 0.3s ease-in-out, color 0.3s ease-in-out;
+}
+
+.card:hover .overlay-link {
+  opacity: 1;
+}
+.card:hover::before {
+  opacity: 0.3;
+}
+.overlay-link:hover {
+  background-color: var(--secondary-color);
+  color: white;
+}
+.card-body p{
+    font-size: 20px;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    font-weight: 400;
+    color: gray;
+}
+
+

@@ -1,0 +1,13 @@
+.carousel-item img {
+  height: 400px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+
+button.btn-dark:hover {
+  background-color: #333;
+}
+p{
+  inline-size: 150px;
+  overflow-wrap: break-word;
+}

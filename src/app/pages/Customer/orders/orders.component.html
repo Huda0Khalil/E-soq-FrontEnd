@@ -1,0 +1,48 @@
+<app-header></app-header>
+<div class="container " >
+    <div class="row">
+    <div class="card col-lg-5" *ngFor="let order of orders">
+        <div class="card-header">
+           orderId: {{ order.Id }}
+        </div>
+         <div class="orderRow">
+            <p>create at: {{order.CreatedAt | date: 'short'}} </p>
+             <p class="status"[ngStyle]="{ 'background-color': getStatusColor(order.Status)}">status: {{ orderStatusLabels[order.Status] }}</p>
+        </div>
+        <div class="orderRow">
+            <p>Recipient Name: {{order.RecipientName}} </p>
+            <p>Address: {{order.Address}}</p>
+        </div>
+        
+        <div class="orderRow">           
+            <p>total price: {{ order.TotalPrice}} JOD</p>
+            <button class="btn btn-primary" (click)="openModal()">View Item</button>
+        </div>
+
+<!-- Modal -->
+<div class="modal fade" tabindex="-1" [ngClass]="{'show d-block': isModalOpen}" *ngIf="isModalOpen">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Order Items</h5>
+        <button type="button" class="btn-close" (click)="closeModal()"></button>
+      </div>
+      <div class="modal-body">
+        <p>order Id: {{ order.Id }}</p>
+        <ul>
+          <li *ngFor="let item of order.Items">
+            {{ item.ProductName }} - {{ item.Quantity }} × {{ item.Price }} JOD
+          </li>
+        </ul>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" (click)="closeModal()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+     </div>
+    </div>
+   
+</div>

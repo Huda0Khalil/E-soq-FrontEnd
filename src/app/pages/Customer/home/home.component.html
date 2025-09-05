@@ -1,0 +1,39 @@
+<app-header></app-header>
+<div class="mt-5 mb-3">
+  <img src="../../../../assets/images/homePage.jpg_cf-webp_w-450_h-240" alt="Homepage Image" class="img-fluid w-100" style="height:400px ; object-fit: cover;">
+</div>
+<app-all-category></app-all-category>
+<div class="container">
+    <h2>Products</h2>
+<p-carousel 
+  [value]="products" 
+  [numVisible]="3" 
+  [numScroll]="1" 
+  [responsiveOptions]="responsiveOptions">
+<h3>Products</h3>
+  <ng-template let-product #item>
+    <div class="product-card border border-surface-200 dark:border-surface-700 rounded m-2 p-4">
+      <div class="mb-4">
+        <div class="relative mx-auto">
+          <img 
+            src="https://localhost:7132{{product.images[0].imageUrl}}" 
+            [alt]="product.name" 
+            class="product-img" />
+        </div>
+      </div>
+      <div class="mb-4 font-medium">{{ product.name }}</div>
+      <div class="flex justify-between items-center">
+        <div class="mt-0 font-semibold text-xl">{{ 'JOD ' + product.price }}</div>
+      </div>
+    </div>
+  </ng-template>
+
+</p-carousel>
+
+<div class="seeMore">
+  <a [routerLink]="['/all-products']">See More Products</a>
+</div>
+</div>
+
+
+
